@@ -27,7 +27,16 @@ export function useSmoothScroll() {
       e.preventDefault();
       // fixed header: land below its compact height (88px desktop, 76px mobile)
       const head = window.innerWidth <= 800 ? 76 : 88;
-      lenis.scrollTo(el, { offset: hash === '#home' ? 0 : -(head + 24) });
+      const offset = hash === '#home' ? 0 : -(head + 24);
+      // the timeline changes height while scrolling past it, so the first
+      // target can be stale: correct once more at the end if needed
+      lenis.scrollTo(el, {
+        offset,
+        onComplete: () => {
+          const off = el.getBoundingClientRect().top + offset;
+          if (Math.abs(off) > 4) lenis.scrollTo(el, { offset, duration: 0.6 });
+        },
+      });
     };
     document.addEventListener('click', onClick);
     return () => {
