@@ -247,6 +247,42 @@ h4 {
   object-fit: cover;
   object-position: 60% 60%;
 }
+/* construction photo seen through a soft circle around the mouse */
+@property --r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0px;
+}
+.hero-reveal {
+  --r: 0px;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  -webkit-mask: radial-gradient(
+    circle var(--r) at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 25%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.15) 75%,
+    transparent 100%
+  );
+  mask: radial-gradient(
+    circle var(--r) at var(--mx, 50%) var(--my, 50%),
+    #000 0%,
+    rgba(0, 0, 0, 0.8) 25%,
+    rgba(0, 0, 0, 0.45) 50%,
+    rgba(0, 0, 0, 0.15) 75%,
+    transparent 100%
+  );
+  transition: --r 0.5s var(--ease-out), opacity 0.4s ease;
+}
+.hero-reveal.on {
+  --r: clamp(200px, 20vw, 330px);
+  opacity: 1;
+  transition: --r 0.7s var(--ease-out), opacity 0.25s ease;
+}
+
 /* shade on the left so the white text reads on the photo.
    No z-index / transform on the shade or the text: a stacking context there
    would stop the glass button from blurring the photo behind it. Paint order

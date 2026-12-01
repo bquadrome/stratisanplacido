@@ -219,14 +219,61 @@ function Header() {
   );
 }
 
+// "Torch" over the hero: the construction-site photo shows through a soft
+// circle that follows the mouse. Mouse/pen only; touch screens keep the plain photo.
+function useHeroReveal() {
+  const hero = useRef(null);
+  const layer = useRef(null);
+  useEffect(() => {
+    const el = hero.current;
+    const lay = layer.current;
+    if (!el || !lay || !window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const paint = () => {
+      x += (tx - x) * 0.16;
+      y += (ty - y) * 0.16;
+      lay.style.setProperty('--mx', `${x}px`);
+      lay.style.setProperty('--my', `${y}px`);
+      raf = Math.abs(tx - x) + Math.abs(ty - y) > 0.3 ? requestAnimationFrame(paint) : 0;
+    };
+    const move = (e) => {
+      if (e.pointerType === 'touch') return;
+      const r = el.getBoundingClientRect();
+      tx = e.clientX - r.left;
+      ty = e.clientY - r.top;
+      if (still || !lay.classList.contains('on')) {
+        x = tx;
+        y = ty;
+      }
+      lay.classList.add('on');
+      if (!raf) raf = requestAnimationFrame(paint);
+    };
+    const leave = () => lay.classList.remove('on');
+    el.addEventListener('pointermove', move);
+    el.addEventListener('pointerleave', leave);
+    return () => {
+      cancelAnimationFrame(raf);
+      el.removeEventListener('pointermove', move);
+      el.removeEventListener('pointerleave', leave);
+    };
+  }, []);
+  return { hero, layer };
+}
+
 function Hero() {
+  const { hero, layer } = useHeroReveal();
   return (
-    <section className="hero" id="home">
+    <section className="hero" id="home" ref={hero}>
       <img
         src="/img/hero-chiostro.jpg"
         alt="Chiostro del Monastero di San Placido con la Cuba"
         className="hero-bg"
       />
+      {/* no z-index on these layers: DOM order sets paint order (see .hero-shade) */}
+      <div className="hero-reveal" ref={layer} aria-hidden>
+        <img src="/img/hero-cantiere.jpg" alt="" className="hero-bg" decoding="async" />
+      </div>
       <div className="hero-shade" aria-hidden />
       <div className="hero-text">
         <h1>
