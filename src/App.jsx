@@ -627,8 +627,6 @@ function Footer() {
           </div>
           <div>
             <h4>Contatti</h4>
-            <a href="mailto:info@monasterosanplacido.it">info@monasterosanplacido.it</a>
-            <a href="tel:+390901234567">+39 090 123 4567</a>
             <span>Messina, Italia</span>
           </div>
         </div>
