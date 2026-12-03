@@ -879,7 +879,7 @@ h4 {
 .vivi-track {
   display: flex;
   width: max-content;
-  animation: vivi-loop 45s linear infinite;
+  animation: vivi-loop 81s linear infinite; /* ~47px/s con 9 foto */
 }
 .vivi-track img {
   flex: 0 0 396px;
@@ -1615,7 +1615,7 @@ h4 {
     max-width: 360px;
   }
   .vivi-track {
-    animation-duration: 30s;
+    animation-duration: 54s;
   }
   .vivi-track img {
     flex-basis: 260px;

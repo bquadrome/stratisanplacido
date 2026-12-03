@@ -1,7 +1,11 @@
 import { useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { navLinks, features, timeline, viviImages } from './data.js';
+import { navLinks, features, timeline, viviImages, VIRTUAL_TOUR_URL } from './data.js';
 import { useReveal, useSmoothScroll, useTimelineSpine, useTimelineStack } from './motion.js';
+
+// Interruttori: metti true per riattivare
+const SHOW_BOOKING = false; // sezione "Prenota la tua visita" + link che vi puntano
+const SHOW_WINE = false; // pulsante "Prenota l’esperienza del vino"
 
 function SectionHead({ kicker, title, children, narrow }) {
   return (
@@ -103,6 +107,9 @@ function Select({ name, label, options, defaultValue }) {
   );
 }
 
+// link esterni (es. virtual tour): nuova scheda
+const extProps = (l) => (l.external ? { target: '_blank', rel: 'noopener noreferrer' } : {});
+
 function Header() {
   const [open, setOpen] = useState(false);
   const toggle = useRef(null);
@@ -168,7 +175,9 @@ function Header() {
       <ul className="nav">
         {navLinks.map((l) => (
           <li key={l.label}>
-            <a href={l.href}>{l.label}</a>
+            <a href={l.href} {...extProps(l)}>
+              {l.label}
+            </a>
           </li>
         ))}
       </ul>
@@ -200,18 +209,20 @@ function Header() {
           <ul className="m-links">
             {navLinks.map((l, i) => (
               <li key={l.label} style={{ '--i': i }}>
-                <a href={l.href} onClick={go}>
+                <a href={l.href} {...extProps(l)} onClick={go}>
                   <small>{String(i + 1).padStart(2, '0')}</small>
                   <span>{l.label}</span>
                 </a>
               </li>
             ))}
           </ul>
-          <div className="m-foot" style={{ '--i': navLinks.length }}>
-            <a href="#prenota" className="m-book" onClick={go}>
-              Prenota la visita
-            </a>
-          </div>
+          {SHOW_BOOKING && (
+            <div className="m-foot" style={{ '--i': navLinks.length }}>
+              <a href="#prenota" className="m-book" onClick={go}>
+                Prenota la visita
+              </a>
+            </div>
+          )}
         </div>,
         document.body
       )}
@@ -266,13 +277,13 @@ function Hero() {
   return (
     <section className="hero" id="home" ref={hero}>
       <img
-        src="/img/hero-chiostro.jpg"
+        src="/img/hero-chiostro.webp"
         alt="Chiostro del Monastero di San Placido con la Cuba"
         className="hero-bg"
       />
       {/* no z-index on these layers: DOM order sets paint order (see .hero-shade) */}
       <div className="hero-reveal" ref={layer} aria-hidden>
-        <img src="/img/hero-cantiere.jpg" alt="" className="hero-bg" decoding="async" />
+        <img src="/img/hero-cantiere.webp" alt="" className="hero-bg" decoding="async" />
       </div>
       <div className="hero-shade" aria-hidden />
       <div className="hero-text">
@@ -292,7 +303,7 @@ function Hero() {
           <a className="btn btn-light" href="#storia">
             Scopri la storia
           </a>
-          <a className="btn btn-ghost" href="#vivi">
+          <a className="btn btn-ghost" href={VIRTUAL_TOUR_URL} target="_blank" rel="noopener noreferrer">
             Virtual tour
           </a>
         </div>
@@ -310,11 +321,11 @@ function Storia() {
         Placido Calonerò rappresenta una straordinaria sintesi tra memoria, arte e innovazione.
       </SectionHead>
       <div className="storia-grid" data-reveal>
-        <img className="g1" src="/img/storia-1.png" alt="Chiostro con colonne, foto storica" />
-        <img className="g2" src="/img/storia-3.png" alt="Veduta del monastero sulla collina" />
-        <img className="g3" src="/img/storia-2.png" alt="Cortile interno, foto storica" />
-        <img className="g4" src="/img/storia-4.png" alt="Galleria voltata con macchinari agricoli" />
-        <img className="g5" src="/img/storia-5.png" alt="Facciata con impalcature" />
+        <img className="g1" src="/img/storia-1.webp" alt="Chiostro con colonne, foto storica" />
+        <img className="g2" src="/img/storia-3.webp" alt="Veduta del monastero sulla collina" />
+        <img className="g3" src="/img/storia-2.webp" alt="Cortile interno, foto storica" />
+        <img className="g4" src="/img/storia-4.webp" alt="Galleria voltata con macchinari agricoli" />
+        <img className="g5" src="/img/storia-5.webp" alt="Facciata con impalcature" />
       </div>
     </section>
   );
@@ -471,7 +482,7 @@ function DoveSiamo() {
         </a>
       </div>
       <div className="dove-map" data-reveal style={{ '--d': '150ms' }}>
-        <img src="/img/mappa.png" alt="Mappa: posizione del Monastero di San Placido Calonerò" />
+        <img src="/img/mappa.webp" alt="Mappa: posizione del Monastero di San Placido Calonerò" />
       </div>
     </section>
   );
@@ -489,13 +500,17 @@ function Vivi() {
         </p>
       </header>
       <div className="vivi-btns" data-reveal style={{ '--d': '120ms' }}>
-        <a className="btn btn-dark" href="#prenota">
-          Prenota la tua visita
-        </a>
-        <a className="btn btn-red" href="#prenota">
-          Prenota l’esperienza del vino
-        </a>
-        <a className="btn btn-outline" href="#vivi">
+        {SHOW_BOOKING && (
+          <a className="btn btn-dark" href="#prenota">
+            Prenota la tua visita
+          </a>
+        )}
+        {SHOW_WINE && (
+          <a className="btn btn-red" href="#prenota">
+            Prenota l’esperienza del vino
+          </a>
+        )}
+        <a className="btn btn-outline" href={VIRTUAL_TOUR_URL} target="_blank" rel="noopener noreferrer">
           Vai al virtual tour
         </a>
       </div>
@@ -603,11 +618,11 @@ function Footer() {
             <a href="#home">Home</a>
             <a href="#storia">La storia</a>
             <a href="#monastero">La mostra</a>
-            <a href="#vivi">Virtual Tour</a>
+            <a href={VIRTUAL_TOUR_URL} target="_blank" rel="noopener noreferrer">Virtual Tour</a>
           </div>
           <div>
             <h4>Visita</h4>
-            <a href="#prenota">Prenota</a>
+            {SHOW_BOOKING && <a href="#prenota">Prenota</a>}
             <a href="#dove-siamo">Dove siamo</a>
           </div>
           <div>
@@ -643,7 +658,7 @@ export default function App() {
         <Quote />
         <DoveSiamo />
         <Vivi />
-        <Prenota />
+        {SHOW_BOOKING && <Prenota />}
       </main>
       <Footer />
     </>
