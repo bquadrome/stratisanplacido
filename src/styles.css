@@ -700,29 +700,6 @@ h4 {
   display: none;
 }
 
-/* ---------- Quote ---------- */
-.quote {
-  padding: 228px var(--gutter) 0;
-}
-.quote blockquote {
-  position: relative;
-  margin: 0 auto;
-  width: 657px;
-  max-width: 100%;
-  min-height: 63.5px;
-  padding: 5px 0 0 18px;
-  background: url('/img/quote.svg') no-repeat left top / 100% 100%;
-  font-family: var(--sans);
-  font-style: italic;
-  font-size: 19px;
-  line-height: 28px;
-  letter-spacing: 1px;
-  text-align: center;
-}
-.qmark {
-  display: none;
-}
-
 /* ---------- Dove siamo ---------- */
 .dove {
   width: 1439px;
@@ -893,6 +870,25 @@ h4 {
   to {
     transform: translateX(-50%);
   }
+}
+
+/* ---------- Catacomba ---------- */
+.catacomba {
+  padding-top: 228px;
+}
+.catacomba-video {
+  width: 1100px;
+  max-width: calc(100% - 2 * var(--gutter));
+  margin: 54px auto 0;
+  aspect-ratio: 16 / 9;
+  background: #000;
+}
+.catacomba-video video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none; /* niente pausa / schermo intero */
 }
 
 /* ---------- Prenota ---------- */
@@ -1441,9 +1437,12 @@ h4 {
   .timeline-head {
     padding: 120px 0 48px;
   }
-  .quote,
-  .vivi {
+  .vivi,
+  .catacomba {
     padding-top: 96px;
+  }
+  .catacomba-video {
+    margin-top: 32px;
   }
   .dove {
     margin-top: 96px;
@@ -1587,19 +1586,6 @@ h4 {
     cursor: pointer;
   }
 
-  .quote blockquote {
-    background: none;
-    padding: 0 8px;
-    font-size: 17px;
-  }
-  .qmark {
-    display: inline;
-    color: var(--gold);
-    font-size: 40px;
-    line-height: 0;
-    vertical-align: -12px;
-    margin: 0 4px;
-  }
   .dove-text h2 {
     font-size: 30px;
   }

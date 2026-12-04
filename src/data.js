@@ -2,8 +2,8 @@ export const VIRTUAL_TOUR_URL = 'https://www.vista360.cloud/Monastero_San_Placid
 
 export const navLinks = [
   { label: 'Home', href: '#home' },
-  { label: 'La storia', href: '#storia' },
   { label: 'La mostra', href: '#monastero' },
+  { label: 'La storia', href: '#timeline' },
   { label: 'Dove siamo', href: '#dove-siamo' },
   { label: 'Virtual tour', href: VIRTUAL_TOUR_URL, external: true },
 ];
@@ -143,7 +143,6 @@ export const viviImages = [
   '/img/vivi-04.webp',
   '/img/vivi-05.webp',
   '/img/vivi-06.webp',
-  '/img/vivi-07.webp',
   '/img/vivi-08.webp',
   '/img/vivi-09.webp',
 ];

@@ -7,6 +7,10 @@ import { useReveal, useSmoothScroll, useTimelineSpine, useTimelineStack } from '
 const SHOW_BOOKING = false; // sezione "Prenota la tua visita" + link che vi puntano
 const SHOW_WINE = false; // pulsante "Prenota l’esperienza del vino"
 
+// Video sezione catacomba: metti il file in public/video/
+const CATACOMBA_VIDEO = '/video/catacomba.mp4';
+const CATACOMBA_POSTER = '/img/vivi-01.webp';
+
 function SectionHead({ kicker, title, children, narrow }) {
   return (
     <header className="sec-head" data-reveal>
@@ -300,7 +304,7 @@ function Hero() {
           messinese.
         </p>
         <div className="hero-btns">
-          <a className="btn btn-light" href="#storia">
+          <a className="btn btn-light" href="#timeline">
             Scopri la storia
           </a>
           <a className="btn btn-ghost" href={VIRTUAL_TOUR_URL} target="_blank" rel="noopener noreferrer">
@@ -419,7 +423,7 @@ function Timeline() {
   useTimelineStack(ref);
   return (
     <>
-      <section className="timeline-head">
+      <section className="timeline-head" id="timeline">
         <SectionHead kicker="Percorso Storico" title="Timeline" narrow>
           Un viaggio cronologico tra fondazioni, fasti rinascimentali, ferite sismiche e rinascita: tutti
           i secoli che hanno fatto la storia del luogo.
@@ -432,23 +436,6 @@ function Timeline() {
         ))}
       </div>
     </>
-  );
-}
-
-function Quote() {
-  return (
-    <section className="quote">
-      <blockquote data-reveal>
-        <span className="qmark open" aria-hidden>
-          “
-        </span>
-        Un edificio non è mai una sola epoca. È una sezione nel tempo: fondazioni medievali, una chiesa
-        gotica in rovina, chiostri cinquecenteschi, il rilievo dei tecnici
-        <span className="qmark close" aria-hidden>
-          ”
-        </span>
-      </blockquote>
-    </section>
   );
 }
 
@@ -527,6 +514,39 @@ function Vivi() {
             />
           ))}
         </div>
+      </div>
+    </section>
+  );
+}
+
+function Catacomba() {
+  return (
+    <section className="catacomba" id="catacomba">
+      <header className="big-head" data-reveal>
+        <p className="kicker">Una scoperta sotterranea</p>
+        <h2>La catacomba ritrovata</h2>
+        <p className="lead">
+          Sotto il monastero, durante i lavori di restauro, è riemerso un ambiente ipogeo rimasto nascosto
+          per secoli. Un luogo di sepoltura e di memoria che aggiunge un nuovo capitolo alla storia di San
+          Placido.
+        </p>
+      </header>
+      <div className="catacomba-video" data-reveal style={{ '--d': '200ms' }}>
+        {/* tipo gif: parte da solo, muto, in loop, niente controlli */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
+          disablePictureInPicture
+          disableRemotePlayback
+          preload="auto"
+          poster={CATACOMBA_POSTER}
+          aria-label="Video della catacomba ritrovata"
+          onContextMenu={(e) => e.preventDefault()}
+        >
+          <source src={CATACOMBA_VIDEO} type="video/mp4" />
+        </video>
       </div>
     </section>
   );
@@ -616,8 +636,8 @@ function Footer() {
           <div>
             <h4>Navigazione</h4>
             <a href="#home">Home</a>
-            <a href="#storia">La storia</a>
             <a href="#monastero">La mostra</a>
+            <a href="#timeline">La storia</a>
             <a href={VIRTUAL_TOUR_URL} target="_blank" rel="noopener noreferrer">Virtual Tour</a>
           </div>
           <div>
@@ -653,10 +673,10 @@ export default function App() {
         <Storia />
         <Monastero />
         <Timeline />
-        <Quote />
         <DoveSiamo />
         <Vivi />
         {SHOW_BOOKING && <Prenota />}
+        <Catacomba />
       </main>
       <Footer />
     </>
